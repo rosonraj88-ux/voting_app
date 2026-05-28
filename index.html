@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Voting App</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#050816;
+      color:white;
+    }
+
+    .container{
+      width:350px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(10px);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(0,255,255,0.3);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:20px;
+      color:#00ffff;
+      text-shadow:0 0 15px #00ffff;
+    }
+
+    .candidate{
+      margin:20px 0;
+      padding:15px;
+      border-radius:15px;
+      background:rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    .candidate:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 15px cyan;
+    }
+
+    h2{
+      margin-bottom:10px;
+    }
+
+    .vote-count{
+      font-size:20px;
+      margin-bottom:10px;
+      color:#00ffcc;
+    }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(45deg,#00ffff,#8a2be2);
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 15px #00ffff;
+    }
+
+    .winner{
+      margin-top:20px;
+      font-size:18px;
+      color:#00ff99;
+    }
+  </style>
+</head>
+
+<body>
+  <iframe src="https://giphy.com/embed/YxdQy6Vxbvb44" width="384" height="480"  frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/space-wow-sky-YxdQy6Vxbvb44"></a></p>
+
+  <div class="container">
+
+    <h1>Voting App</h1>
+
+    <div class="candidate">
+      <h2>BJP</h2>
+      <div class="vote-count" id="countA">0 Votes</div>
+      <button onclick="vote('A')">Vote</button>
+    </div>
+
+    <div class="candidate">
+      <h2>CONGRESS</h2>
+      <div class="vote-count" id="countB">0 Votes</div>
+      <button onclick="vote('B')">Vote</button>
+    </div>
+
+    <div class="candidate">
+      <h2>AAM ADMI PARTY</h2>
+      <div class="vote-count" id="countC">0 Votes</div>
+      <button onclick="vote('C')">Vote</button>
+    </div>
+
+    <div class="winner" id="winner">
+      Winner will appear here
+    </div>
+
+  </div>
+
+  <script>
+    let votes = {
+      A:0,
+      B:0,
+      C:0
+    };
+
+    function vote(candidate){
+
+      votes[candidate]++;
+
+      document.getElementById("countA").innerText =
+        votes.A + " Votes";
+
+      document.getElementById("countB").innerText =
+        votes.B + " Votes";
+
+      document.getElementById("countC").innerText =
+        votes.C + " Votes";
+
+      showWinner();
+    }
+
+    function showWinner(){
+
+      let winner = "BJP";
+      let maxVotes = votes.A;
+
+      if(votes.B > maxVotes){
+        winner = "CONGRESS";
+        maxVotes = votes.B;
+      }
+
+      if(votes.C > maxVotes){
+        winner = "AAM ADMI PARTY";
+        maxVotes = votes.C;
+      }
+
+      document.getElementById("winner").innerText =
+        "Current Winner: " + winner;
+    }
+  </script>
+
+  <iframe src="https://giphy.com/embed/YxdQy6Vxbvb44" width="384" height="480"  frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/gifs/space-wow-sky-YxdQy6Vxbvb44"></a></p>
+
+</body>
+</html>
